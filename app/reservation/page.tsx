@@ -59,13 +59,13 @@ export default function ReservationPage() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="px-6 py-3.5 border border-light-outline/30 dark:border-dark-outline/30 font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-3.5 border border-light-outline/30 dark:border-dark-outline/30 font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Modify Reservation
               </button>
               <Link
                 href="/dining"
-                className="bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+                className="bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
               >
                 Return to Dining ↗
               </Link>
@@ -87,7 +87,7 @@ export default function ReservationPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Marco Rossi"
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -101,7 +101,7 @@ export default function ReservationPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="marco@example.com"
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -115,7 +115,7 @@ export default function ReservationPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -126,7 +126,7 @@ export default function ReservationPage() {
                 <select
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="1">1 Guest</option>
                   <option value="2">2 Guests</option>
@@ -145,7 +145,7 @@ export default function ReservationPage() {
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -156,7 +156,7 @@ export default function ReservationPage() {
                 <select
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="12:30">12:30 PM (Lunch)</option>
                   <option value="14:00">2:00 PM (Lunch)</option>
@@ -179,7 +179,7 @@ export default function ReservationPage() {
                       key={option}
                       type="button"
                       onClick={() => setSeating(option)}
-                      className={`px-4 py-2.5 border font-label text-label-md transition-colors duration-button-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed ${
+                      className={`px-4 py-2.5 border font-label text-label-md transition-colors duration-button-hover cursor-pointer focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed ${
                         seating === option
                           ? "bg-light-primary text-light-on-primary border-light-primary enabled:hover:bg-light-primary-hover enabled:hover:border-light-primary-hover enabled:active:bg-[#4F251E] dark:bg-dark-primary dark:text-dark-on-primary dark:border-dark-primary dark:enabled:hover:bg-dark-primary-hover dark:enabled:hover:border-dark-primary-hover dark:enabled:active:bg-[#E2C2A8]"
                           : "bg-transparent text-light-on-surface dark:text-dark-on-surface border-light-outline/20 dark:border-dark-outline/25 enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high"
@@ -201,14 +201,14 @@ export default function ReservationPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Dietary preferences, anniversary, or seating notes..."
-                className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus-visible:border-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:border-dark-secondary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full md:w-auto bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-8 py-4 font-label text-label-md transition-colors duration-button-hover enabled:hover:bg-light-primary-hover enabled:active:bg-[#4F251E] dark:enabled:hover:bg-dark-primary-hover dark:enabled:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full md:w-auto bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-8 py-4 font-label text-label-md transition-colors duration-button-hover enabled:hover:bg-light-primary-hover enabled:active:bg-[#4F251E] dark:enabled:hover:bg-dark-primary-hover dark:enabled:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 Confirm Reservation ↗
               </button>

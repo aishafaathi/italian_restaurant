@@ -39,7 +39,7 @@ export default function WelcomePage() {
       <header className="relative z-10 px-6 md:px-16 py-9 flex items-center justify-between">
         <a
           href="#top"
-          className="inline-flex items-baseline font-headline text-headline-md text-cream-ivory tracking-wider md:tracking-widest whitespace-nowrap shrink-0 transition-colors duration-button-hover hover:text-gold-soft active:text-gold-rose focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream-ivory"
+          className="inline-flex items-baseline font-headline text-headline-md text-cream-ivory tracking-wider md:tracking-widest whitespace-nowrap shrink-0 transition-colors duration-button-hover hover:text-gold-soft active:text-gold-rose focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
         >
           <span>CASA</span>
           <span className="ml-2">ITALIA</span>
@@ -73,7 +73,7 @@ export default function WelcomePage() {
           href="/dining"
           id="enterButton"
           onClick={handleEnter}
-          className="group mt-2 inline-flex items-center gap-8 px-6 py-4 border border-cream-ivory/70 bg-transparent text-cream-ivory rounded-none font-label text-label-md uppercase transition-colors duration-button-hover hover:bg-cream-ivory hover:text-espresso-deep hover:border-cream-ivory active:bg-gold-soft active:border-gold-soft active:text-espresso-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream-ivory"
+          className="group mt-2 inline-flex items-center gap-8 px-6 py-4 border border-cream-ivory/70 bg-transparent text-cream-ivory rounded-none font-label text-label-md uppercase transition-colors duration-button-hover hover:bg-cream-ivory hover:text-espresso-deep hover:border-cream-ivory active:bg-gold-soft active:border-gold-soft active:text-espresso-deep focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
         >
           <span>DISCOVER CASA ITALIA</span>
           <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

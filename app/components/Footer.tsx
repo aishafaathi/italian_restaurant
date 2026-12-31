@@ -8,7 +8,7 @@ export function Footer() {
           <div>
             <Link
               href="/dining"
-              className="font-headline text-headline-md text-light-on-footer-bg dark:text-dark-on-footer-bg transition-colors duration-button-hover hover:text-gold-soft active:text-gold-rose focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream-ivory"
+              className="font-headline text-headline-md text-light-on-footer-bg dark:text-dark-on-footer-bg transition-colors duration-button-hover hover:text-gold-soft active:text-gold-rose focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
             >
               CASA <span className="text-gold-rose">ITALIA.</span>
             </Link>

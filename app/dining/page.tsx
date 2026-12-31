@@ -62,7 +62,7 @@ export default function DiningPage() {
             <div className="flex flex-wrap items-center gap-6 mb-10">
               <Link
                 href="/menu"
-                className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+                className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
               >
                 <span>Explore Our Menu</span>
                 <span>↗</span>
@@ -70,7 +70,7 @@ export default function DiningPage() {
 
               <a
                 href="#story"
-                className="bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+                className="bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
               >
                 Discover Our Story
               </a>
@@ -134,7 +134,7 @@ export default function DiningPage() {
 
               <Link
                 href="/menu"
-                className="bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+                className="bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
               >
                 DISCOVER OUR MENU ↗
               </Link>
@@ -195,7 +195,7 @@ export default function DiningPage() {
           <div className="text-center">
             <Link
               href="/menu"
-              className="group inline-flex items-center gap-2 bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+              className="group inline-flex items-center gap-2 bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
             >
               <span>View Full Seasonal Menu</span>
               <span>↗</span>
@@ -229,7 +229,7 @@ export default function DiningPage() {
             </p>
             <Link
               href="/reservation"
-              className="group inline-flex items-center gap-2 bg-cream-ivory text-espresso-deep rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-dark-secondary hover:text-dark-on-secondary active:bg-gold-soft active:text-espresso-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream-ivory"
+              className="group inline-flex items-center gap-2 bg-cream-ivory text-espresso-deep rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-dark-secondary hover:text-dark-on-secondary active:bg-gold-soft active:text-espresso-deep focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
             >
               <span>Reserve Your Table</span>
               <span>↗</span>
@@ -251,7 +251,7 @@ export default function DiningPage() {
           </p>
           <Link
             href="/reservation"
-            className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
+            className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             <span>Make a Reservation</span>
             <span>↗</span>

@@ -53,7 +53,7 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={isDark}
-      className="group inline-flex items-center gap-3 cursor-pointer py-1 transition-opacity duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+      className="group inline-flex items-center gap-3 cursor-pointer py-1 transition-opacity duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
     >
       <span className="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-button-hover group-enabled:group-hover:text-light-primary dark:group-enabled:group-hover:text-dark-primary group-enabled:group-active:text-light-primary-hover dark:group-enabled:group-active:text-dark-secondary-light">
         {isDark ? "NOTTE" : "GIORNO"}
