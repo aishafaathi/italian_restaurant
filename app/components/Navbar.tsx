@@ -1,0 +1,146 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
+
+interface NavbarProps {
+  variant?: "dining" | "subpage";
+}
+
+export function Navbar({ variant = "dining" }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  if (variant === "subpage") {
+    return (
+      <header className="sticky top-0 z-40 border-b border-light-outline/10 dark:border-dark-outline/15 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md transition-colors duration-theme-switch">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-4">
+          <Link
+            href="/dining"
+            className="group inline-flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover shrink-0"
+          >
+            <span className="transition-transform duration-button-hover group-hover:-translate-x-1">
+              ←
+            </span>
+            <span>Back to Dining</span>
+          </Link>
+
+          <Link
+            href="/dining"
+            className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
+          >
+            CASA <span className="text-gold-rose">ITALIA.</span>
+          </Link>
+
+          <div className="flex items-center gap-4 shrink-0">
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-light-outline/10 dark:border-dark-outline/15 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md transition-colors duration-theme-switch">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+        <a
+          href="#home"
+          className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
+        >
+          CASA <span className="text-gold-rose">ITALIA.</span>
+        </a>
+
+        <nav className="hidden md:flex items-center gap-8">
+          <a
+            href="#home"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+          >
+            Home
+          </a>
+          <a
+            href="#story"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+          >
+            Our Story
+          </a>
+          <Link
+            href="/menu"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+          >
+            Menu
+          </Link>
+          <a
+            href="#gallery"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+          >
+            Experience
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+
+          <Link
+            href="/reservation"
+            className="group hidden sm:inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover"
+          >
+            <span>Book a Table</span>
+            <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              ↗
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface dark:text-dark-on-surface border border-light-outline/20 dark:border-dark-outline/20"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div className="md:hidden border-t border-light-outline/10 dark:border-dark-outline/15 bg-light-surface dark:bg-dark-surface px-6 py-6 flex flex-col gap-4">
+          <a
+            href="#home"
+            onClick={() => setMenuOpen(false)}
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Home
+          </a>
+          <a
+            href="#story"
+            onClick={() => setMenuOpen(false)}
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Our Story
+          </a>
+          <Link
+            href="/menu"
+            onClick={() => setMenuOpen(false)}
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Menu
+          </Link>
+          <a
+            href="#gallery"
+            onClick={() => setMenuOpen(false)}
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+          >
+            Experience
+          </a>
+          <Link
+            href="/reservation"
+            onClick={() => setMenuOpen(false)}
+            className="inline-block w-fit bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-5 py-3 font-label text-label-md"
+          >
+            Book a Table ↗
+          </Link>
+        </div>
+      )}
+    </header>
+  );
+}

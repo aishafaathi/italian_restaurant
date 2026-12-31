@@ -1,0 +1,223 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { Footer } from "../components/Footer";
+import { Navbar } from "../components/Navbar";
+
+export default function ReservationPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("19:30");
+  const [guests, setGuests] = useState("2");
+  const [seating, setSeating] = useState("Main Dining");
+  const [notes, setNotes] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <>
+      <Navbar variant="subpage" />
+
+      <main className="max-w-4xl mx-auto px-6 md:px-12 py-16 md:py-24">
+        <div className="text-center mb-14">
+          <p className="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary mb-3">
+            RESERVE YOUR TABLE
+          </p>
+          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface mb-4">
+            An evening at{" "}
+            <em className="italic text-light-primary dark:text-dark-primary">
+              Casa Italia.
+            </em>
+          </h1>
+          <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl mx-auto">
+            Good food deserves good company. Select your preferred date, time
+            and seating below.
+          </p>
+        </div>
+
+        {submitted ? (
+          <div className="bg-light-surface-container dark:bg-dark-surface-container p-8 md:p-12 text-center border border-light-outline/15 dark:border-dark-outline/20">
+            <p className="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary mb-3">
+              GRAZIE · RESERVATION RECEIVED
+            </p>
+            <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-4">
+              We look forward to welcoming you, {name || "Guest"}.
+            </h2>
+            <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mb-8">
+              Table for {guests} on {date || "your selected date"} at {time} (
+              {seating}). A confirmation will be sent to{" "}
+              {email || "your email"}.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="px-6 py-3.5 border border-light-outline/30 dark:border-dark-outline/30 font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+              >
+                Modify Reservation
+              </button>
+              <Link
+                href="/dining"
+                className="bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-6 py-3.5 font-label text-label-md"
+              >
+                Return to Dining ↗
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <form
+            onSubmit={handleSubmit}
+            className="bg-light-surface-container dark:bg-dark-surface-container p-8 md:p-12 border border-light-outline/10 dark:border-dark-outline/15 space-y-6"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Marco Rossi"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="marco@example.com"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Guests
+                </label>
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                >
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8+">8+ Guests</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Date
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Time
+                </label>
+                <select
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+                >
+                  <option value="12:30">12:30 PM (Lunch)</option>
+                  <option value="14:00">2:00 PM (Lunch)</option>
+                  <option value="19:00">7:00 PM (Dinner)</option>
+                  <option value="19:30">7:30 PM (Dinner)</option>
+                  <option value="20:30">8:30 PM (Dinner)</option>
+                  <option value="21:30">9:30 PM (Dinner)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                Seating Preference
+              </label>
+              <div className="flex flex-wrap gap-3">
+                {["Main Dining", "Terrace", "Chef's Counter", "Private Room"].map(
+                  (option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setSeating(option)}
+                      className={`px-4 py-2.5 border font-label text-label-md transition-colors duration-button-hover cursor-pointer ${
+                        seating === option
+                          ? "bg-light-primary text-light-on-primary border-light-primary dark:bg-dark-primary dark:text-dark-on-primary dark:border-dark-primary"
+                          : "bg-transparent text-light-on-surface dark:text-dark-on-surface border-light-outline/20 dark:border-dark-outline/25"
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                Special Requests (Optional)
+              </label>
+              <textarea
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Dietary preferences, anniversary, or seating notes..."
+                className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"
+              />
+            </div>
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full md:w-auto bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-8 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover cursor-pointer"
+              >
+                Confirm Reservation ↗
+              </button>
+            </div>
+          </form>
+        )}
+      </main>
+
+      <Footer />
+    </>
+  );
+}
