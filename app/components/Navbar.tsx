@@ -17,7 +17,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-4">
           <Link
             href="/dining"
-            className="group inline-flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover shrink-0"
+            className="group inline-flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary shrink-0"
           >
             <span className="transition-transform duration-button-hover group-hover:-translate-x-1">
               ←
@@ -27,7 +27,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
 
           <Link
             href="/dining"
-            className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
+            className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary whitespace-nowrap shrink-0"
           >
             CASA <span className="text-gold-rose">ITALIA.</span>
           </Link>
@@ -45,7 +45,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
         <a
           href="#home"
-          className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
+          className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary whitespace-nowrap shrink-0"
         >
           CASA <span className="text-gold-rose">ITALIA.</span>
         </a>
@@ -53,25 +53,25 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
         <nav className="hidden md:flex items-center gap-8">
           <a
             href="#home"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Home
           </a>
           <a
             href="#story"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Our Story
           </a>
           <Link
             href="/menu"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Menu
           </Link>
           <a
             href="#gallery"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-button-hover"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Experience
           </a>
@@ -82,7 +82,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
 
           <Link
             href="/reservation"
-            className="group hidden sm:inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover"
+            className="group hidden sm:inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             <span>Book a Table</span>
             <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -95,7 +95,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface dark:text-dark-on-surface border border-light-outline/20 dark:border-dark-outline/20"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface dark:text-dark-on-surface border border-light-outline/20 dark:border-dark-outline/20 cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
@@ -107,35 +107,35 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
           <a
             href="#home"
             onClick={() => setMenuOpen(false)}
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Home
           </a>
           <a
             href="#story"
             onClick={() => setMenuOpen(false)}
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Our Story
           </a>
           <Link
             href="/menu"
             onClick={() => setMenuOpen(false)}
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Menu
           </Link>
           <a
             href="#gallery"
             onClick={() => setMenuOpen(false)}
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface"
+            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Experience
           </a>
           <Link
             href="/reservation"
             onClick={() => setMenuOpen(false)}
-            className="inline-block w-fit bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-5 py-3 font-label text-label-md"
+            className="inline-block w-fit bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary px-5 py-3 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             Book a Table ↗
           </Link>

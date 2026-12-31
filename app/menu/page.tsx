@@ -142,10 +142,10 @@ export default function MenuPage() {
                 key={filter.key}
                 type="button"
                 onClick={() => setActiveCategory(filter.key)}
-                className={`px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-button-hover cursor-pointer ${
+                className={`px-5 py-2.5 font-label text-label-md uppercase border transition-colors duration-button-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed ${
                   isActive
-                    ? "bg-light-primary text-light-on-primary border-light-primary dark:bg-dark-primary dark:text-dark-on-primary dark:border-dark-primary"
-                    : "bg-transparent text-light-on-surface dark:text-dark-on-surface border-light-outline/20 dark:border-dark-outline/25 hover:border-light-primary dark:hover:border-dark-primary"
+                    ? "bg-light-primary text-light-on-primary border-light-primary enabled:hover:bg-light-primary-hover enabled:hover:border-light-primary-hover enabled:active:bg-[#4F251E] dark:bg-dark-primary dark:text-dark-on-primary dark:border-dark-primary dark:enabled:hover:bg-dark-primary-hover dark:enabled:hover:border-dark-primary-hover dark:enabled:active:bg-[#E2C2A8]"
+                    : "bg-transparent text-light-on-surface dark:text-dark-on-surface border-light-outline/20 dark:border-dark-outline/25 enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high"
                 }`}
               >
                 {filter.label}
@@ -197,7 +197,7 @@ export default function MenuPage() {
           </p>
           <Link
             href="/reservation"
-            className="inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-7 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover"
+            className="inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-7 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-light-primary dark:focus-visible:outline-dark-secondary"
           >
             <span>Book a Table</span>
             <span>↗</span>
