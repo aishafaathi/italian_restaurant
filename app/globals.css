@@ -132,12 +132,14 @@
 }
 
 @layer base {
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus,
+  :where(a, button, [role="button"]):hover:not(:disabled):not([aria-disabled="true"]) {
     outline: 2px solid var(--color-light-primary);
     outline-offset: 3px;
   }
 
-  .dark :where(a, button, input, select, textarea, summary, [tabindex]):focus {
+  .dark :where(a, button, input, select, textarea, summary, [tabindex]):focus,
+  .dark :where(a, button, [role="button"]):hover:not(:disabled):not([aria-disabled="true"]) {
     outline-color: var(--color-dark-secondary);
   }
 
