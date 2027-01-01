@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
@@ -88,11 +89,16 @@ export default function DiningPage() {
 
           <div className="lg:col-span-6 reveal">
             <div className="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
-              <img
-                src="/images/dining/image_1.png"
-                alt="Fresh Italian pasta"
-                className="w-full h-[440px] md:h-[540px] object-cover transition-transform duration-image-zoom hover:scale-105"
-              />
+              <div className="relative w-full h-[440px] md:h-[540px]">
+                <Image
+                  src="/images/dining/image_1.png"
+                  alt="Fresh Italian pasta"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-image-zoom hover:scale-105"
+                />
+              </div>
               <div className="flex items-center justify-between px-5 py-4 border-t border-light-outline/10 dark:border-dark-outline/15 font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 <span>01 / 03</span>
                 <span>THE ART OF ITALIAN DINING</span>
@@ -108,11 +114,15 @@ export default function DiningPage() {
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 reveal">
-              <img
-                src="/images/dining/image_2.png"
-                alt="Elegant Italian restaurant"
-                className="w-full h-[400px] md:h-[480px] object-cover"
-              />
+              <div className="relative w-full h-[400px] md:h-[480px] overflow-hidden">
+                <Image
+                  src="/images/dining/image_2.png"
+                  alt="Elegant Italian bruschetta served at Casa Italia"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-6 reveal">
@@ -167,11 +177,13 @@ export default function DiningPage() {
                 key={dish.title}
                 className="group bg-light-surface-container dark:bg-dark-surface-container transition-all duration-300 hover:-translate-y-1 hover:shadow-md reveal"
               >
-                <div className="relative overflow-hidden">
-                  <img
+                <div className="relative h-64 overflow-hidden">
+                  <Image
                     src={dish.image}
                     alt={dish.alt}
-                    className="w-full h-64 object-cover transition-transform duration-image-zoom group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-image-zoom group-hover:scale-105"
                   />
                   <span className="absolute top-4 left-4 bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface px-3 py-1 font-label text-label-sm uppercase">
                     {dish.tag}

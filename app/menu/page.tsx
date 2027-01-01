@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Footer } from "../components/Footer";
@@ -181,11 +182,13 @@ export default function MenuPage() {
                 key={item.title}
                 className="group bg-light-surface-container dark:bg-dark-surface-container animate-menu-reveal transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="relative overflow-hidden">
-                  <img
+                <div className="relative h-64 overflow-hidden">
+                  <Image
                     src={item.image}
                     alt={item.alt}
-                    className="w-full h-64 object-cover transition-transform duration-image-zoom group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-image-zoom group-hover:scale-105"
                   />
                   {item.tag && (
                     <span className="absolute top-4 left-4 bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface px-3 py-1 font-label text-label-sm uppercase">
