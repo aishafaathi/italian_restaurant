@@ -155,41 +155,62 @@ export default function MenuPage() {
         </div>
 
         {/* Menu Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {filteredItems.map((item) => (
-            <article
-              key={item.title}
-              className="group bg-light-surface-container dark:bg-dark-surface-container animate-menu-reveal transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+        {filteredItems.length === 0 ? (
+          <div className="bg-light-surface-container dark:bg-dark-surface-container p-12 text-center border border-light-outline/10 dark:border-dark-outline/15 mb-16">
+            <p aria-hidden="true" className="text-3xl mb-4 text-light-primary dark:text-dark-primary">
+              🍽
+            </p>
+            <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2">
+              No dishes in this category yet.
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
+              Our kitchen is updating this selection. Explore the rest of our seasonal menu in the meantime.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className="bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover cursor-pointer"
             >
-              <div className="relative overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  className="w-full h-64 object-cover transition-transform duration-image-zoom group-hover:scale-105"
-                />
-                {item.tag && (
-                  <span className="absolute top-4 left-4 bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface px-3 py-1 font-label text-label-sm uppercase">
-                    {item.tag}
-                  </span>
-                )}
-              </div>
-
-              <div className="p-6 flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-2">
-                    {item.title}
-                  </h2>
-                  <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    {item.description}
-                  </p>
+              View All Dishes
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {filteredItems.map((item) => (
+              <article
+                key={item.title}
+                className="group bg-light-surface-container dark:bg-dark-surface-container animate-menu-reveal transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="w-full h-64 object-cover transition-transform duration-image-zoom group-hover:scale-105"
+                  />
+                  {item.tag && (
+                    <span className="absolute top-4 left-4 bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface px-3 py-1 font-label text-label-sm uppercase">
+                      {item.tag}
+                    </span>
+                  )}
                 </div>
-                <span className="font-title text-title-md text-light-primary dark:text-dark-primary shrink-0">
-                  {item.price}
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
+
+                <div className="p-6 flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-2">
+                      {item.title}
+                    </h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="font-title text-title-md text-light-primary dark:text-dark-primary shrink-0">
+                    {item.price}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <div className="text-center border-t border-light-outline/10 dark:border-dark-outline/15 pt-12">
           <p className="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
