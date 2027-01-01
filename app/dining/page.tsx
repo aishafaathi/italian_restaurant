@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { ScrollReveal } from "../components/ScrollReveal";
+
+export const metadata: Metadata = {
+  title: "Dining Experience",
+  description:
+    "Explore Casa Italia's authentic Italian dining room, seasonal highlights, and signature dishes.",
+};
 
 const FEATURED_DISHES = [
   {

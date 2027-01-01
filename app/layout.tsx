@@ -18,9 +18,34 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Casa Italia | Modern Italian Dining",
+  title: {
+    default: "Casa Italia | Modern Italian Dining",
+    template: "%s | Casa Italia",
+  },
   description:
     "Casa Italia — authentic Italian dining, timeless traditions and beautiful moments.",
+  openGraph: {
+    title: "Casa Italia | Modern Italian Dining",
+    description:
+      "Authentic Italian flavours, timeless traditions and beautiful moments.",
+    type: "website",
+    siteName: "Casa Italia",
+    images: [
+      {
+        url: "/images/dining/image_1.png",
+        width: 1200,
+        height: 630,
+        alt: "Fresh Italian pasta at Casa Italia",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Casa Italia | Modern Italian Dining",
+    description:
+      "Authentic Italian flavours, timeless traditions and beautiful moments.",
+    images: ["/images/dining/image_1.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
