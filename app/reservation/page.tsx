@@ -18,10 +18,34 @@ export default function ReservationPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  const errors = {
+    name: !name.trim() ? "Please enter your full name." : "",
+    email: !email.trim()
+      ? "Please enter your email address."
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+        ? "Please enter a valid email address."
+        : "",
+    phone: !phone.trim()
+      ? "Please enter your phone number."
+      : phone.replace(/\D/g, "").length < 7
+        ? "Please enter a valid phone number."
+        : "",
+    date: !date ? "Please select a reservation date." : "",
+  };
+
+  function markTouched(field: string) {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSaving) return;
+    setTouched({ name: true, email: true, phone: true, date: true });
+    if (errors.name || errors.email || errors.phone || errors.date) {
+      return;
+    }
     setIsSaving(true);
     window.setTimeout(() => {
       setIsSaving(false);
@@ -82,57 +106,83 @@ export default function ReservationPage() {
           </div>
         ) : (
           <form
+            noValidate
             onSubmit={handleSubmit}
             className="animate-entrance entrance-delay-1 bg-light-surface-container dark:bg-dark-surface-container p-8 md:p-12 border border-light-outline/10 dark:border-dark-outline/15 space-y-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
-                  Full Name
+                <label htmlFor="res-name" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Full Name *
                 </label>
                 <input
+                  id="res-name"
                   type="text"
                   required
                   value={name}
+                  aria-invalid={Boolean(touched.name && errors.name)}
+                  onBlur={() => markTouched("name")}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Marco Rossi"
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
+                {touched.name && errors.name && (
+                  <p role="alert" className="mt-1.5 font-body text-body-sm text-light-primary dark:text-dark-primary">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
-                  Email Address
+                <label htmlFor="res-email" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Email Address *
                 </label>
                 <input
+                  id="res-email"
                   type="email"
                   required
                   value={email}
+                  aria-invalid={Boolean(touched.email && errors.email)}
+                  onBlur={() => markTouched("email")}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="marco@example.com"
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
+                {touched.email && errors.email && (
+                  <p role="alert" className="mt-1.5 font-body text-body-sm text-light-primary dark:text-dark-primary">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
-                  Phone Number
+                <label htmlFor="res-phone" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Phone Number *
                 </label>
                 <input
+                  id="res-phone"
                   type="tel"
                   required
                   value={phone}
+                  aria-invalid={Boolean(touched.phone && errors.phone)}
+                  onBlur={() => markTouched("phone")}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
+                {touched.phone && errors.phone && (
+                  <p role="alert" className="mt-1.5 font-body text-body-sm text-light-primary dark:text-dark-primary">
+                    {errors.phone}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                <label htmlFor="res-guests" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
                   Guests
                 </label>
                 <select
+                  id="res-guests"
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
@@ -146,23 +196,32 @@ export default function ReservationPage() {
               </div>
 
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
-                  Date
+                <label htmlFor="res-date" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                  Date *
                 </label>
                 <input
+                  id="res-date"
                   type="date"
                   required
                   value={date}
+                  aria-invalid={Boolean(touched.date && errors.date)}
+                  onBlur={() => markTouched("date")}
                   onChange={(e) => setDate(e.target.value)}
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                 />
+                {touched.date && errors.date && (
+                  <p role="alert" className="mt-1.5 font-body text-body-sm text-light-primary dark:text-dark-primary">
+                    {errors.date}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+                <label htmlFor="res-time" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
                   Time
                 </label>
                 <select
+                  id="res-time"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
