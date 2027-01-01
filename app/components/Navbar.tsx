@@ -19,12 +19,13 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-4">
           <Link
             href="/dining"
-            className="group inline-flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary shrink-0"
+            aria-label="Back to Dining"
+            className="group inline-flex items-center gap-2 min-h-[44px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary shrink-0"
           >
             <span className="transition-transform duration-button-hover group-hover:-translate-x-1">
               ←
             </span>
-            <span>Back to Dining</span>
+            <span className="hidden sm:inline">Back to Dining</span>
           </Link>
 
           <Link
@@ -107,7 +108,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface dark:text-dark-on-surface border border-light-outline/20 dark:border-dark-outline/20 cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-light-on-surface dark:text-dark-on-surface border border-light-outline/20 dark:border-dark-outline/20 cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
