@@ -26,7 +26,7 @@ export default function ReservationPage() {
       <Navbar variant="subpage" />
 
       <main className="max-w-4xl mx-auto px-6 md:px-12 py-16 md:py-24">
-        <div className="text-center mb-14">
+        <div className="animate-entrance text-center mb-14">
           <p className="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary mb-3">
             RESERVE YOUR TABLE
           </p>
@@ -74,7 +74,7 @@ export default function ReservationPage() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="bg-light-surface-container dark:bg-dark-surface-container p-8 md:p-12 border border-light-outline/10 dark:border-dark-outline/15 space-y-6"
+            className="animate-entrance entrance-delay-1 bg-light-surface-container dark:bg-dark-surface-container p-8 md:p-12 border border-light-outline/10 dark:border-dark-outline/15 space-y-6"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>

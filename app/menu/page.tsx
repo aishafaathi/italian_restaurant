@@ -120,7 +120,7 @@ export default function MenuPage() {
       <Navbar variant="subpage" />
 
       <main className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="animate-entrance text-center max-w-2xl mx-auto mb-12">
           <p className="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary mb-3">
             SEASONAL SELECTIONS
           </p>
@@ -134,7 +134,7 @@ export default function MenuPage() {
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+        <div className="animate-entrance entrance-delay-1 flex flex-wrap items-center justify-center gap-3 mb-14">
           {FILTERS.map((filter) => {
             const isActive = activeCategory === filter.key;
             return (

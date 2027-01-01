@@ -52,19 +52,19 @@ export default function WelcomePage() {
       </header>
 
       <section className="relative z-10 px-6 md:px-16 max-w-3xl">
-        <p className="font-label text-label-sm uppercase text-gold-soft mb-5">
+        <p className="animate-entrance font-label text-label-sm uppercase text-gold-soft mb-5">
           BENVENUTI · WELCOME TO OUR TABLE
         </p>
 
-        <div className="w-16 h-px bg-gold-rose mb-8" />
+        <div className="animate-entrance entrance-delay-1 w-16 h-px bg-gold-rose mb-8" />
 
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-cream-ivory mb-6">
+        <h1 className="animate-entrance entrance-delay-2 font-display text-display-lg-mobile md:text-display-lg text-cream-ivory mb-6">
           The art of
           <br />
           <em className="italic text-gold-soft">Italian living.</em>
         </h1>
 
-        <p className="font-body text-body-lg text-cream-ivory/85 max-w-xl mb-10">
+        <p className="animate-entrance entrance-delay-3 font-body text-body-lg text-cream-ivory/85 max-w-xl mb-10">
           Where authentic flavours, timeless traditions and beautiful moments
           come together.
         </p>
@@ -73,7 +73,7 @@ export default function WelcomePage() {
           href="/dining"
           id="enterButton"
           onClick={handleEnter}
-          className="group mt-2 inline-flex items-center gap-8 px-6 py-4 border border-cream-ivory/70 bg-transparent text-cream-ivory rounded-none font-label text-label-md uppercase transition-colors duration-button-hover hover:bg-cream-ivory hover:text-espresso-deep hover:border-cream-ivory active:bg-gold-soft active:border-gold-soft active:text-espresso-deep focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
+          className="animate-entrance entrance-delay-4 group mt-2 inline-flex items-center gap-8 px-6 py-4 border border-cream-ivory/70 bg-transparent text-cream-ivory rounded-none font-label text-label-md uppercase transition-colors duration-button-hover hover:bg-cream-ivory hover:text-espresso-deep hover:border-cream-ivory active:bg-gold-soft active:border-gold-soft active:text-espresso-deep focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
         >
           <span>DISCOVER CASA ITALIA</span>
           <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
