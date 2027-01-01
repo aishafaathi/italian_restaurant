@@ -20,7 +20,7 @@ interface MenuItem {
 const MENU_ITEMS: MenuItem[] = [
   {
     category: "starters",
-    image: "/images/menu/image_1.png",
+    image: "/images/dining/image_2.png",
     alt: "Classic Bruschetta",
     tag: "VEGETARIAN",
     title: "Classic Bruschetta",
@@ -29,7 +29,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "starters",
-    image: "/images/menu/image_2.png",
+    image: "/images/menu/image_1.png",
     alt: "Italian Garden Salad",
     tag: "FRESH",
     title: "Italian Garden Salad",
@@ -38,7 +38,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "pasta",
-    image: "/images/menu/image_3.png",
+    image: "/images/menu/image_2.png",
     alt: "Truffle Pasta",
     tag: "CHEF'S SPECIAL",
     title: "Truffle Pasta",
@@ -47,7 +47,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "pasta",
-    image: "/images/menu/image_4.png",
+    image: "/images/menu/image_3.png",
     alt: "Creamy Alfredo",
     tag: "POPULAR",
     title: "Creamy Alfredo",
@@ -56,7 +56,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "pizza",
-    image: "/images/menu/image_5.png",
+    image: "/images/menu/image_4.png",
     alt: "Margherita Pizza",
     tag: "VEGETARIAN",
     title: "Margherita Pizza",
@@ -65,7 +65,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "pizza",
-    image: "/images/menu/image_6.png",
+    image: "/images/menu/image_5.png",
     alt: "Four Cheese Pizza",
     title: "Four Cheese Pizza",
     description: "A rich wood-fired blend of four classic Italian cheeses.",
@@ -73,7 +73,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "desserts",
-    image: "/images/menu/image_7.png",
+    image: "/images/menu/image_6.png",
     alt: "Classic Tiramisu",
     tag: "HOUSE FAVOURITE",
     title: "Classic Tiramisu",
@@ -82,7 +82,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "desserts",
-    image: "/images/menu/image_8.png",
+    image: "/images/menu/image_7.png",
     alt: "Italian Gelato",
     title: "Italian Gelato",
     description: "Rich, creamy and freshly churned in-house daily.",
@@ -90,7 +90,7 @@ const MENU_ITEMS: MenuItem[] = [
   },
   {
     category: "drinks",
-    image: "/images/menu/image_2.png",
+    image: "/images/menu/image_8.png",
     alt: "Fresh Citrus Cooler",
     title: "Fresh Citrus Cooler",
     description: "Blood orange, Amalfi lemon, fresh mint and sparkling water.",

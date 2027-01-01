@@ -21,7 +21,7 @@ const FEATURED_DISHES = [
     price: "₹550",
   },
   {
-    image: "/images/dining/image_5.png",
+    image: "/images/menu/image_6.png",
     alt: "Classic Tiramisu",
     tag: "HOUSE FAVOURITE",
     title: "Classic Tiramisu",
