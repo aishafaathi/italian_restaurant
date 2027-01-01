@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
+import { FocusRingCleanup } from "./components/FocusRingCleanup";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-theme-switch">
+        <FocusRingCleanup />
         {children}
       </body>
     </html>
