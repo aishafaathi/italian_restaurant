@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -10,6 +11,7 @@ interface NavbarProps {
 
 export function Navbar({ variant = "dining" }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   if (variant === "subpage") {
     return (
@@ -53,25 +55,35 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
         <nav className="hidden md:flex items-center gap-8">
           <a
             href="#home"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            aria-current={pathname === "/dining" ? "page" : undefined}
+            className={`font-label text-label-lg whitespace-nowrap transition-colors duration-button-hover hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary ${
+              pathname === "/dining"
+                ? "text-light-primary dark:text-dark-primary border-b border-light-primary dark:border-dark-primary pb-0.5"
+                : "text-light-on-surface dark:text-dark-on-surface"
+            }`}
           >
             Home
           </a>
           <a
             href="#story"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            className="font-label text-label-lg whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             Our Story
           </a>
           <Link
             href="/menu"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            aria-current={pathname === "/menu" ? "page" : undefined}
+            className={`font-label text-label-lg whitespace-nowrap transition-colors duration-button-hover hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary ${
+              pathname === "/menu"
+                ? "text-light-primary dark:text-dark-primary border-b border-light-primary dark:border-dark-primary pb-0.5"
+                : "text-light-on-surface dark:text-dark-on-surface"
+            }`}
           >
             Menu
           </Link>
           <a
             href="#gallery"
-            className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            className="font-label text-label-lg whitespace-nowrap text-light-on-surface dark:text-dark-on-surface hover:text-light-primary active:text-light-primary-hover dark:hover:text-dark-primary dark:active:text-dark-secondary-light transition-colors duration-button-hover focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             Experience
           </a>
@@ -82,7 +94,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
 
           <Link
             href="/reservation"
-            className="group hidden sm:inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            className="group hidden sm:inline-flex items-center gap-2 whitespace-nowrap bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3.5 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             <span>Book a Table</span>
             <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
