@@ -14,11 +14,17 @@ export default function ReservationPage() {
   const [guests, setGuests] = useState("2");
   const [seating, setSeating] = useState("Main Dining");
   const [notes, setNotes] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    if (isSaving) return;
+    setIsSaving(true);
+    window.setTimeout(() => {
+      setIsSaving(false);
+      setSubmitted(true);
+    }, 700);
   }
 
   return (
@@ -208,9 +214,21 @@ export default function ReservationPage() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full md:w-auto bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-8 py-4 font-label text-label-md transition-colors duration-button-hover enabled:hover:bg-light-primary-hover enabled:active:bg-[#4F251E] dark:enabled:hover:bg-dark-primary-hover dark:enabled:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                disabled={isSaving}
+                aria-busy={isSaving}
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-8 py-4 font-label text-label-md transition-colors duration-button-hover enabled:hover:bg-light-primary-hover enabled:active:bg-[#4F251E] dark:enabled:hover:bg-dark-primary-hover dark:enabled:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
-                Confirm Reservation ↗
+                {isSaving ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin"
+                    />
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <span>Confirm Reservation ↗</span>
+                )}
               </button>
             </div>
           </form>
