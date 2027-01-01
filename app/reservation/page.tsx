@@ -17,6 +17,7 @@ export default function ReservationPage() {
   const [notes, setNotes] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
@@ -91,10 +92,20 @@ export default function ReservationPage() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => {
+                  setConfirmCancel(false);
+                  setSubmitted(false);
+                }}
                 className="px-6 py-3.5 border border-light-outline/30 dark:border-dark-outline/30 font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer transition-colors duration-button-hover enabled:hover:border-light-primary enabled:hover:text-light-primary enabled:active:bg-light-surface-container-high dark:enabled:hover:border-dark-primary dark:enabled:hover:text-dark-primary dark:enabled:active:bg-dark-surface-container-high focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Modify Reservation
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmCancel(true)}
+                className="px-6 py-3.5 border border-light-primary/50 dark:border-dark-primary/50 font-label text-label-md text-light-primary dark:text-dark-primary cursor-pointer transition-colors duration-button-hover hover:bg-light-primary/10 dark:hover:bg-dark-primary/10"
+              >
+                Cancel Reservation
               </button>
               <Link
                 href="/dining"
@@ -103,6 +114,48 @@ export default function ReservationPage() {
                 Return to Dining ↗
               </Link>
             </div>
+            {confirmCancel && (
+              <div
+                role="alertdialog"
+                aria-labelledby="cancel-dialog-title"
+                className="mt-8 p-6 border border-light-primary/40 dark:border-dark-primary/40 bg-light-surface dark:bg-dark-surface text-center"
+              >
+                <p
+                  id="cancel-dialog-title"
+                  className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface mb-4"
+                >
+                  Cancel reservation for <strong>{name || "Guest"}</strong> on{" "}
+                  <strong>{date || "your selected date"}</strong> at{" "}
+                  <strong>{time}</strong>?
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmCancel(false);
+                      setSubmitted(false);
+                      setName("");
+                      setEmail("");
+                      setPhone("");
+                      setDate("");
+                      setNotes("");
+                      setTouched({});
+                      setToastMessage("Your reservation has been cancelled.");
+                    }}
+                    className="px-5 py-2.5 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer"
+                  >
+                    Yes, Cancel It
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmCancel(false)}
+                    className="px-5 py-2.5 border border-light-outline/30 dark:border-dark-outline/30 font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer"
+                  >
+                    Keep Reservation
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <form
