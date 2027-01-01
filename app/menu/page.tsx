@@ -2,102 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 
 type Category = "all" | "starters" | "pasta" | "pizza" | "desserts" | "drinks";
 
 interface MenuItem {
+  id: string;
+  slug: string;
   category: Exclude<Category, "all">;
   image: string;
   alt: string;
-  tag?: string;
+  tag?: string | null;
   title: string;
   description: string;
-  price: string;
+  price: number;
 }
-
-const MENU_ITEMS: MenuItem[] = [
-  {
-    category: "starters",
-    image: "/images/dining/image_2.png",
-    alt: "Classic Bruschetta",
-    tag: "VEGETARIAN",
-    title: "Classic Bruschetta",
-    description: "Toasted bread, fresh tomatoes, basil and extra virgin olive oil.",
-    price: "₹320",
-  },
-  {
-    category: "starters",
-    image: "/images/menu/image_1.png",
-    alt: "Italian Garden Salad",
-    tag: "FRESH",
-    title: "Italian Garden Salad",
-    description: "Crisp greens, cherry tomatoes, olives and house vinaigrette.",
-    price: "₹380",
-  },
-  {
-    category: "pasta",
-    image: "/images/menu/image_2.png",
-    alt: "Truffle Pasta",
-    tag: "CHEF'S SPECIAL",
-    title: "Truffle Pasta",
-    description: "Fresh handmade pasta, aged parmesan and black truffle.",
-    price: "₹650",
-  },
-  {
-    category: "pasta",
-    image: "/images/menu/image_3.png",
-    alt: "Creamy Alfredo",
-    tag: "POPULAR",
-    title: "Creamy Alfredo",
-    description: "Silky parmesan cream sauce, roasted garlic and fresh herbs.",
-    price: "₹550",
-  },
-  {
-    category: "pizza",
-    image: "/images/menu/image_4.png",
-    alt: "Margherita Pizza",
-    tag: "VEGETARIAN",
-    title: "Margherita Pizza",
-    description: "San Marzano tomato, fior di latte mozzarella and basil.",
-    price: "₹550",
-  },
-  {
-    category: "pizza",
-    image: "/images/menu/image_5.png",
-    alt: "Four Cheese Pizza",
-    title: "Four Cheese Pizza",
-    description: "A rich wood-fired blend of four classic Italian cheeses.",
-    price: "₹620",
-  },
-  {
-    category: "desserts",
-    image: "/images/menu/image_6.png",
-    alt: "Classic Tiramisu",
-    tag: "HOUSE FAVOURITE",
-    title: "Classic Tiramisu",
-    description: "Espresso-soaked savoiardi, mascarpone and delicate cocoa.",
-    price: "₹350",
-  },
-  {
-    category: "desserts",
-    image: "/images/menu/image_7.png",
-    alt: "Italian Gelato",
-    title: "Italian Gelato",
-    description: "Rich, creamy and freshly churned in-house daily.",
-    price: "₹280",
-  },
-  {
-    category: "drinks",
-    image: "/images/menu/image_8.png",
-    alt: "Fresh Citrus Cooler",
-    title: "Fresh Citrus Cooler",
-    description: "Blood orange, Amalfi lemon, fresh mint and sparkling water.",
-    price: "₹220",
-  },
-];
 
 const FILTERS: { key: Category; label: string }[] = [
   { key: "all", label: "All" },
@@ -110,11 +31,50 @@ const FILTERS: { key: Category; label: string }[] = [
 
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState<Category>("all");
+  const [items, setItems] = useState<MenuItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadMenu() {
+      try {
+        setIsLoading(true);
+        setLoadError(null);
+        const response = await fetch("/api/menu");
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Failed to load menu.");
+        }
+        if (!cancelled) {
+          setItems(data.items ?? []);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "Could not load menu right now."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadMenu();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filteredItems =
     activeCategory === "all"
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter((item) => item.category === activeCategory);
+      ? items
+      : items.filter((item) => item.category === activeCategory);
 
   return (
     <>
@@ -156,7 +116,48 @@ export default function MenuPage() {
         </div>
 
         {/* Menu Grid */}
-        {filteredItems.length === 0 ? (
+        {isLoading ? (
+          <div
+            aria-busy="true"
+            aria-label="Loading menu items"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 animate-pulse"
+          >
+            {[1, 2, 3, 4, 5, 6].map((card) => (
+              <div
+                key={card}
+                className="bg-light-surface-container dark:bg-dark-surface-container"
+              >
+                <div className="h-64 w-full bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                <div className="p-6 flex items-start justify-between gap-4">
+                  <div className="flex-1 space-y-3">
+                    <div className="h-5 w-2/3 bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                    <div className="h-3 w-full bg-light-surface-container-high/70 dark:bg-dark-surface-container-high/70" />
+                  </div>
+                  <div className="h-5 w-12 bg-light-surface-container-high dark:bg-dark-surface-container-high" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : loadError ? (
+          <div
+            role="alert"
+            className="bg-light-surface-container dark:bg-dark-surface-container p-12 text-center border border-light-outline/10 dark:border-dark-outline/15 mb-16"
+          >
+            <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2">
+              We couldn&apos;t load the menu.
+            </h2>
+            <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
+              {loadError}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-3 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover cursor-pointer"
+            >
+              Try Again
+            </button>
+          </div>
+        ) : filteredItems.length === 0 ? (
           <div className="bg-light-surface-container dark:bg-dark-surface-container p-12 text-center border border-light-outline/10 dark:border-dark-outline/15 mb-16">
             <p aria-hidden="true" className="text-3xl mb-4 text-light-primary dark:text-dark-primary">
               🍽
@@ -207,7 +208,7 @@ export default function MenuPage() {
                     </p>
                   </div>
                   <span className="font-title text-title-md text-light-primary dark:text-dark-primary shrink-0">
-                    {item.price}
+                    ₹{item.price}
                   </span>
                 </div>
               </article>

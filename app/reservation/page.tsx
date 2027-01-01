@@ -17,6 +17,8 @@ export default function ReservationPage() {
   const [notes, setNotes] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [reservationId, setReservationId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -40,19 +42,56 @@ export default function ReservationPage() {
     setTouched((prev) => ({ ...prev, [field]: true }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isSaving) return;
     setTouched({ name: true, email: true, phone: true, date: true });
     if (errors.name || errors.email || errors.phone || errors.date) {
       return;
     }
+    setSubmitError(null);
     setIsSaving(true);
-    window.setTimeout(() => {
-      setIsSaving(false);
+    try {
+      const endpoint = reservationId
+        ? `/api/reservations/${reservationId}`
+        : "/api/reservations";
+      const method = reservationId ? "PATCH" : "POST";
+      const response = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          date,
+          time,
+          guests,
+          seating,
+          notes: notes.trim() || null,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Could not save your reservation.");
+      }
+      if (data.reservation?.id) {
+        setReservationId(data.reservation.id);
+      }
       setSubmitted(true);
-      setToastMessage("Reservation confirmed! We look forward to hosting you.");
-    }, 700);
+      setToastMessage(
+        reservationId
+          ? "Reservation updated! We look forward to hosting you."
+          : "Reservation confirmed! We look forward to hosting you."
+      );
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while saving your reservation."
+      );
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -131,9 +170,19 @@ export default function ReservationPage() {
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
+                      if (reservationId) {
+                        try {
+                          await fetch(`/api/reservations/${reservationId}`, {
+                            method: "DELETE",
+                          });
+                        } catch {
+                          // Still clear local UI state
+                        }
+                      }
                       setConfirmCancel(false);
                       setSubmitted(false);
+                      setReservationId(null);
                       setName("");
                       setEmail("");
                       setPhone("");
@@ -326,6 +375,15 @@ export default function ReservationPage() {
                 className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline/20 dark:border-dark-outline/25 text-light-on-surface dark:text-dark-on-surface font-body text-body-md transition-colors duration-button-hover enabled:hover:border-light-outline/45 dark:enabled:hover:border-dark-outline/50 focus:border-light-primary focus:outline-2 focus:outline-offset-2 focus:outline-light-primary dark:focus:border-dark-secondary dark:focus:outline-dark-secondary disabled:opacity-50 disabled:cursor-not-allowed"
               />
             </div>
+
+            {submitError && (
+              <p
+                role="alert"
+                className="font-body text-body-md text-light-primary dark:text-dark-primary"
+              >
+                {submitError}
+              </p>
+            )}
 
             <div className="pt-2">
               <button
