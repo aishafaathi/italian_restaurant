@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
+import { Toast } from "../components/Toast";
 
 export default function ReservationPage() {
   const [name, setName] = useState("");
@@ -16,6 +17,7 @@ export default function ReservationPage() {
   const [notes, setNotes] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,6 +26,7 @@ export default function ReservationPage() {
     window.setTimeout(() => {
       setIsSaving(false);
       setSubmitted(true);
+      setToastMessage("Reservation confirmed! We look forward to hosting you.");
     }, 700);
   }
 
@@ -236,6 +239,7 @@ export default function ReservationPage() {
       </main>
 
       <Footer />
+      <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
     </>
   );
 }
