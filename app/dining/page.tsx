@@ -65,7 +65,9 @@ export default function DiningPage() {
                 className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
               >
                 <span>Explore Our Menu</span>
-                <span>↗</span>
+                <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </Link>
 
               <a
@@ -163,7 +165,7 @@ export default function DiningPage() {
             {FEATURED_DISHES.map((dish) => (
               <article
                 key={dish.title}
-                className="group bg-light-surface-container dark:bg-dark-surface-container transition-colors duration-theme-switch reveal"
+                className="group bg-light-surface-container dark:bg-dark-surface-container transition-all duration-300 hover:-translate-y-1 hover:shadow-md reveal"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -198,7 +200,9 @@ export default function DiningPage() {
               className="group inline-flex items-center gap-2 bg-transparent text-light-on-surface dark:text-dark-on-surface border-b border-light-secondary dark:border-dark-secondary pb-1.5 font-label text-label-md transition-colors duration-button-hover hover:text-light-primary hover:border-light-primary active:text-light-primary-hover active:border-light-primary-hover dark:hover:text-dark-primary dark:hover:border-dark-primary dark:active:text-dark-secondary-light dark:active:border-dark-secondary-light focus:outline-2 focus:outline-offset-4 focus:outline-light-primary dark:focus:outline-dark-secondary"
             >
               <span>View Full Seasonal Menu</span>
-              <span>↗</span>
+              <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
             </Link>
           </div>
         </section>
@@ -232,7 +236,9 @@ export default function DiningPage() {
               className="group inline-flex items-center gap-2 bg-cream-ivory text-espresso-deep rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-dark-secondary hover:text-dark-on-secondary active:bg-gold-soft active:text-espresso-deep focus:outline-2 focus:outline-offset-4 focus:outline-cream-ivory"
             >
               <span>Reserve Your Table</span>
-              <span>↗</span>
+              <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
             </Link>
           </div>
         </section>
@@ -254,7 +260,9 @@ export default function DiningPage() {
             className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-6 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             <span>Make a Reservation</span>
-            <span>↗</span>
+            <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              ↗
+            </span>
           </Link>
         </section>
       </main>

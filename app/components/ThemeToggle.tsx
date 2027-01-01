@@ -60,7 +60,7 @@ export function ThemeToggle() {
       </span>
       <span className="relative inline-flex items-center w-11 h-6 rounded-full border border-light-outline/30 dark:border-dark-outline/40 bg-light-surface-container dark:bg-dark-surface-container transition-colors duration-button-hover group-enabled:group-hover:border-light-primary dark:group-enabled:group-hover:border-dark-primary group-enabled:group-active:bg-light-surface-container-high dark:group-enabled:group-active:bg-dark-surface-container-high">
         <span
-          className={`inline-block w-4 h-4 rounded-full bg-light-primary dark:bg-dark-primary transition-transform duration-toggle-slide ${
+          className={`inline-block w-4 h-4 rounded-full bg-light-primary dark:bg-dark-primary transition-transform duration-toggle-slide group-hover:scale-110 ${
             isDark ? "translate-x-5" : "translate-x-1"
           }`}
         />

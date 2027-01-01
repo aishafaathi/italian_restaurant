@@ -159,7 +159,7 @@ export default function MenuPage() {
           {filteredItems.map((item) => (
             <article
               key={item.title}
-              className="group bg-light-surface-container dark:bg-dark-surface-container animate-menu-reveal transition-colors duration-theme-switch"
+              className="group bg-light-surface-container dark:bg-dark-surface-container animate-menu-reveal transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -197,10 +197,12 @@ export default function MenuPage() {
           </p>
           <Link
             href="/reservation"
-            className="inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-7 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
+            className="group inline-flex items-center gap-2 bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary rounded-none px-7 py-4 font-label text-label-md transition-colors duration-button-hover hover:bg-light-primary-hover active:bg-[#4F251E] dark:hover:bg-dark-primary-hover dark:active:bg-[#E2C2A8] focus:outline-2 focus:outline-offset-3 focus:outline-light-primary dark:focus:outline-dark-secondary"
           >
             <span>Book a Table</span>
-            <span>↗</span>
+            <span className="transition-transform duration-button-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              ↗
+            </span>
           </Link>
         </div>
       </main>
