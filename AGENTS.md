@@ -36,3 +36,38 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Casa Italia — Project Guide
+
+### Purpose
+Modern Italian restaurant website with an intro splash, dining experience page, filterable seasonal menu, and table reservation form.
+
+### Stack
+- **Next.js 16** (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **React 19** + strict **TypeScript**
+- **Tailwind CSS v4** (`@theme` tokens in `app/globals.css`)
+- **Fonts**: `DM Sans` and `Playfair Display` via `next/font/google` (`display: "swap"`)
+
+### Folders
+- `app/` — routes (`/`, `/dining`, `/menu`, `/reservation`), `loading.tsx`, `error.tsx`, `not-found.tsx`, `template.tsx`, `globals.css`, `layout.tsx`
+- `app/components/` — shared UI (`Navbar`, `Footer`, `ThemeToggle`, `ScrollReveal`, `Toast`, `ErrorFallback`)
+- `public/images/` — local PNG assets (`dining/`, `menu/`)
+- `agent-tasks/` — repeatable task checklists for new pages, components, and pre-commit review
+
+### How to Run
+```bash
+npm run dev      # Dev server at http://localhost:3000
+npm run lint     # ESLint check
+npm run build    # Production build
+```
+
+### Style Rules
+- Use semantic light/dark tokens (`light-surface`, `dark-surface`, `light-primary`, `dark-primary`, `gold-rose`, `cream-ivory`, `espresso-deep`).
+- Keep visible focus rings on all interactive controls (`:focus`), consistent press feedback (`scale(0.97)`), and `prefers-reduced-motion: reduce` support.
+- Always use `next/image` with `sizes` and descriptive `alt` text (add `priority` only on above-the-fold hero images).
+- Use `whitespace-nowrap` on nav items and `min-w-[44px] min-h-[44px]` for icon buttons.
+
+### What Not to Touch
+- Do not remove the managed `nextjs-agent-*` blocks in this file (`next dev` restores them).
+- Do not add unused packages or remove `suppressHydrationWarning` / pre-paint dark mode script in `app/layout.tsx`.
+
