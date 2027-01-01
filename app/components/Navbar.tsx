@@ -53,7 +53,7 @@ export function Navbar({ variant = "dining" }: NavbarProps) {
           CASA <span className="text-gold-rose">ITALIA.</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
           <a
             href="#home"
             aria-current={pathname === "/dining" ? "page" : undefined}

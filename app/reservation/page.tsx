@@ -314,10 +314,11 @@ export default function ReservationPage() {
             </div>
 
             <div>
-              <label className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
+              <label htmlFor="res-notes" className="block font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">
                 Special Requests (Optional)
               </label>
               <textarea
+                id="res-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
