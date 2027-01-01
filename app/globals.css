@@ -146,6 +146,22 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]) {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+      transform: none;
+    }
+  }
 }
 
 @keyframes backgroundZoom {
